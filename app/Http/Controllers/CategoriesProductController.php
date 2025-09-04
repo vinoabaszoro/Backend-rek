@@ -35,6 +35,7 @@ class CategoriesProductController extends Controller
         $request->validate([
             'categories_nama' => 'required|max:255',
         ]);
+        
         $categories = CategoriesProduct::create([
             'categories_id' => strtoupper(Str::random(16)),
             'categories_nama' => $request->categories_nama,
@@ -111,7 +112,7 @@ class CategoriesProductController extends Controller
         $categoriesProduct->delete();
 
         return response()->json([
-            "message" => "data sukses dihapus",
+            "message" => "data sukses di ilangi",
             $categoriesProduct
         ]);
     }
